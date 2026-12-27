@@ -25,8 +25,8 @@ Missing: movies, multiplayer, 3DS button icons and use of the bottom screen.
 
 ## No game files
 
-This repository holds no game code, no game data and no ready-made build. You need your own copy of the game. The build
-scripts were written for one PC: `WORKDIR` and `PROJECT` stand for its folders, so expect to adapt them.
+Everything written for this port is here. The CIA and the generated code are not: they are the game's own program, translated
+by a tool, so they still belong to its owner. `BUILDING.md` explains how to make them from your own copy.
 
 ## Credits and license
 
