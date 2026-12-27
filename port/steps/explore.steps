@@ -1,0 +1,23 @@
+wait 200
+press START
+wait 100
+press CROSS       # new profile
+wait 100
+press CROSS       # name
+wait 100
+press CROSS       # driver
+wait 200
+press RIGHT
+wait 100
+press CROSS
+wait 200
+press DOWN
+wait 100
+press CROSS
+wait 200
+press CROSS
+wait 200
+press CROSS
+wait 200
+press CROSS
+wait 200

@@ -1,0 +1,31 @@
+diff --git a/src/runtime.cpp b/src/runtime.cpp
+index e747972..e3157bf 100644
+--- a/src/runtime.cpp
++++ b/src/runtime.cpp
+@@ -1,4 +1,5 @@
+ #include "psprecomp/runtime.hpp"
++#include "replay_recorder.hpp"
+ #include "psprecomp/common.hpp"
+ 
+ #include <algorithm>
+@@ -741,7 +742,20 @@ void Runtime::run(std::uint32_t entry, std::uint64_t max_dispatches) {
+             if (g_pre_dispatch_hook != nullptr)
+                 g_pre_dispatch_hook(*this, cpu_, before, dispatch_thread_uid);
+             try {
++                ReplayRecorder *const recorder = ReplayRecorder::get();
++                bool host_call = false;
++                if (recorder != nullptr && !recorder->done) {
++                    const FunctionEntry *entry = lookup_entry(before);
++                    host_call = entry != nullptr && !entry->name.starts_with("recomp_unit_");
++                    if (host_call && recorder->active) recorder->before(*this, cpu_, before);
++                }
+                 function(*this, cpu_);
++                if (host_call) {
++                    const bool flip = before == ReplayRecorder::kFrameBufStub;
++                    if (recorder->active) recorder->after(*this, cpu_, flip);
++                    else if (flip && ++recorder->flips >= recorder->start_after) recorder->begin(*this, cpu_);
++                    if (flip && recorder->flips % 500u == 0u && !recorder->active) std::cerr << "[replay] flips=" << recorder->flips << "\n";
++                }
+             } catch (const Error &e) {
+                 const FunctionEntry *function_entry = lookup_entry(before);
+                 const std::string name = function_entry != nullptr ? function_entry->name : "unknown";

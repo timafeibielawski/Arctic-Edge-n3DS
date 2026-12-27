@@ -1,0 +1,12 @@
+scene 08A75FC4 3000
+wait 700
+press START
+wait 200
+press DOWN
+wait 60
+press CROSS
+wait 400
+press CROSS
+wait 300
+press CROSS
+wait 200

@@ -1,0 +1,6 @@
+# usage: emu.sh variant maxseconds ; runs the test in Azahar, prints the log, closes only the Azahar it started
+L="$APPDATA/Azahar/sdmc/arctic-test.txt"; rm -f "$L"
+A=$(cygpath -w "$(pwd)/cia/$2")
+P=$(powershell -NoProfile -Command "(Start-Process 'C:/Program Files/Azahar/azahar.exe' -ArgumentList '\"$A\"' -PassThru).Id" | tr -dc 0-9)
+for i in $(seq $3); do sleep 1; grep -qE 'hash|ERROR|STOPPED|cannot' "$L" 2>/dev/null && break; done; echo "$i s"; cut -c1-220 "$L"
+taskkill //F //PID $P >/dev/null || echo "NOT CLOSED $P"

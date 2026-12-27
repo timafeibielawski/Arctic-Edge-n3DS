@@ -1,0 +1,7 @@
+wait 1200
+press START
+wait 300
+repeat 8
+press CROSS
+wait 200
+end

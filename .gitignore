@@ -1,0 +1,16 @@
+# Game files come from the user's own copy and are never committed
+/game/
+*.iso
+*.BIN
+
+# Build output
+/out/
+*.3dsx
+*.elf
+*.cia
+*.cxi
+*.rec
+*.bin
+*.png
+*.bmp
+*.pcm

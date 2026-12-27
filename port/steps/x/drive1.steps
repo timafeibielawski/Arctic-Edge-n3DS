@@ -1,0 +1,30 @@
+scene 08A75FC4 3000
+wait 110
+press START
+wait 100
+press CROSS
+wait 100
+press CROSS
+wait 100
+press CROSS
+wait 200
+press DOWN
+wait 60
+press CROSS
+wait 100
+press DOWN
+wait 60
+press CROSS
+wait 200
+press CROSS
+wait 160
+press CROSS
+wait 300
+press CROSS
+scene 08A76064 1500
+drive 14000
+wait 300
+repeat 6
+press CROSS
+wait 200
+end
